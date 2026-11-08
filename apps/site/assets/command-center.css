@@ -228,3 +228,13 @@ main{flex:1;min-height:0;display:flex;flex-direction:column;outline:0}
 .view-all-tools{display:inline-flex;align-items:center;gap:6px;color:#8bd7ff;background:#163556;border:1px solid #376489;border-radius:15px;padding:5px 10px;font-size:11px;font-weight:750}
 .view-all-tools:hover{background:#1e4b77;color:#fff}
 .view-all-tools svg{width:13px;height:13px}
+
+
+/* P2-066 integrated business ecosystem entry point. */
+.mission-start{max-width:640px;display:flex;align-items:center;text-align:left;gap:13px;padding:11px 17px;background:linear-gradient(110deg,#112f52,#113f68);border:1px solid #4184ac;border-radius:12px;margin:0 auto 19px;box-shadow:inset 3px 0 var(--gold)}
+.mission-start:hover{border-color:#89d6f7;background:#194d76}
+.mission-mark{display:grid;place-items:center;background:#235a7f;color:var(--gold);height:37px;width:37px;border-radius:10px;font-size:20px}
+.mission-start strong,.mission-start small{display:block}
+.mission-start strong{font-size:12px;color:#eaf6ff}
+.mission-start small{font-size:10px;color:#a9c6dc;margin-top:3px}
+@media(max-width:720px){.mission-start{margin-bottom:13px;padding:10px 12px}.mission-start small{font-size:10px}}
