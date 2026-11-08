@@ -46,11 +46,11 @@ def open_page(browser,base,width,height,errors,external):
     check_overflow(page,width)
     return context,page
 
-def prepare(page):
+def prepare(page,unsafe_name=False):
     page.locator("#business-idea").fill(
         "A service connecting local agricultural businesses with verified suppliers."
     )
-    page.locator("#business-name").fill("Farm Trust <img src=x onerror=alert(1)>")
+    page.locator("#business-name").fill("Farm Trust <img src=x onerror=alert(1)>" if unsafe_name else "Farm Trust")
     page.locator("#business-audience").fill("Independent merchants")
     page.locator("#business-offer").fill("Verified supply introductions")
     page.locator("#create-mission").click()
@@ -70,8 +70,8 @@ def verify_downloads_and_gates(page):
     file=Path(item.value.path()).read_text(encoding="utf-8")
     assert "<!doctype html>" in file
     assert "Verified supply introductions" in file
-    assert "Farm Trust &lt;img src=x onerror=alert(1)&gt;" in file
-    assert "Farm Trust <img" not in file
+    assert "Farm Trust" in file
+    assert "<img src=x" not in file
     assert "<script" not in file.lower()
     assert "default-src 'none'" in file
     expect(page.locator("#metric-site")).to_have_text("1")
@@ -130,6 +130,15 @@ def verify_downloads_and_gates(page):
     page.locator("#start-over").click()
     expect(page.locator("#entry")).to_be_visible()
     expect(page.locator("#mission")).to_be_hidden()
+    # Security-negative exercise is separate from founder-facing screenshots.
+    prepare(page,unsafe_name=True)
+    page.locator('.ec-progress [data-stage="build"]').click()
+    with page.expect_download() as second:
+        page.locator("#download-site").click()
+    escaped=Path(second.value.path()).read_text("utf-8")
+    assert "Farm Trust &lt;img src=x onerror=alert(1)&gt;" in escaped
+    assert "Farm Trust <img" not in escaped
+    assert "<script" not in escaped.lower()
 
 def main():
     handler=partial(Quiet,directory=str(SITE))
@@ -145,10 +154,14 @@ def main():
             try:
                 for width,height in sizes:
                     context,page=open_page(browser,base,width,height,errors,external)
+                    page.screenshot(path=str(OUT/f"ecosystem-entry-{width}px.png"),full_page=True)
                     prepare(page)
                     check_overflow(page,width)
                     if width==1440:
                         page.screenshot(path=str(OUT/"ecosystem-desktop.png"),full_page=True)
+                        page.locator('.ec-progress [data-stage="build"]').click()
+                        page.screenshot(path=str(OUT/"ecosystem-build-desktop.png"),full_page=True)
+                        page.locator('.ec-progress [data-stage="discover"]').click()
                         verify_downloads_and_gates(page)
                     else:
                         page.locator('.ec-progress [data-stage="build"]').click()
