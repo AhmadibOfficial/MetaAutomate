@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#081c36">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="MetaAutomate Business Mission. Prepare a business strategy, brand direction, downloadable website, growth kit and evidence path in one guided workspace.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'none'; img-src 'self' data: blob:; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'">
+<link rel="icon" href="/assets/metaautomate-mark.webp" type="image/webp">
+<link rel="stylesheet" href="/assets/ecosystem.css">
+<script defer src="/assets/ecosystem.js"></script>
+<title>Business Mission — MetaAutomate</title>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main workspace</a>
+<div class="ec-shell">
+ <aside class="ec-sidebar">
+  <a class="ec-identity" href="/command/"><img alt="" src="/assets/metaautomate-mark.webp" width="39" height="39"><span>Meta<strong>Automate</strong><small>BUSINESS ECOSYSTEM</small></span></a>
+  <div class="ec-rail-head">YOUR BUSINESS MISSION</div>
+  <nav aria-label="Business mission stages" class="ec-stage-nav" id="stage-nav">
+   <button type="button" data-stage="discover" aria-current="step"><span class="ec-num">01</span><span>Discover<small>Clarify the opportunity</small></span></button>
+   <button type="button" data-stage="build"><span class="ec-num">02</span><span>Build<small>Brand, site and creative</small></span></button>
+   <button type="button" data-stage="grow"><span class="ec-num">03</span><span>Grow<small>Audience and outreach</small></span></button>
+   <button type="button" data-stage="operate"><span class="ec-num">04</span><span>Operate<small>Work and approvals</small></span></button>
+   <button type="button" data-stage="earn"><span class="ec-num">05</span><span>Earn<small>Offer and value</small></span></button>
+   <button type="button" data-stage="measure"><span class="ec-num">06</span><span>Measure<small>Evidence and next actions</small></span></button>
+  </nav>
+  <div class="ec-side-foot"><span class="ec-dot"></span><div><strong>Local planning environment</strong><small>No cloud storage, AI inference, or business actions</small></div></div>
+ </aside>
+ <div class="ec-main">
+  <header class="ec-topbar">
+   <div class="ec-top-brand"><img alt="" src="/assets/metaautomate-mark.webp" width="31" height="31"><span>MetaAutomate <small>Business Mission</small></span></div>
+   <nav class="ec-top-links" aria-label="More MetaAutomate tools"><a href="/command/">Command Center</a><a href="/creative/">Creation Studio</a><a href="/workspace/">Workflows</a></nav>
+  </header>
+  <main id="main" tabindex="-1">
+   <p class="ec-disclosure" role="note"><strong>Local preparation only.</strong> Build and download materials in your browser. No website is published, no AI agent executes, no account is created, and no money is moved. Use non-sensitive information.</p>
+   <section class="ec-entry" id="entry" aria-labelledby="entry-heading">
+    <div class="ec-entry-copy">
+     <span class="ec-eyebrow">ONE IDEA · ONE CONNECTED WORKSPACE</span>
+     <h1 id="entry-heading">Build the business behind <em>your idea.</em></h1>
+     <p>Describe what you want to create. MetaAutomate will organize a business brief, brand direction, downloadable site, growth materials, operational reviews and measurement plan in one place.</p>
+     <div class="ec-proof"><span>Original creations</span><span>Human-reviewed actions</span><span>Industry independent</span></div>
+    </div>
+    <form id="mission-form" class="ec-form">
+     <label for="business-idea">What would you like to build?<strong aria-hidden="true"> *</strong></label>
+     <textarea id="business-idea" maxlength="500" rows="4" minlength="12" required placeholder="For example: An online store helping local businesses source agricultural commodities."></textarea>
+     <div class="ec-form-grid">
+      <label>Business or project name <span>Optional</span><input id="business-name" maxlength="64" placeholder="Enter your brand name" autocomplete="off"></label>
+      <label>Intended customer <span>Optional</span><input id="business-audience" maxlength="100" placeholder="Who is this for?" autocomplete="off"></label>
+     </div>
+     <label>Primary offer <span>Optional</span><input id="business-offer" maxlength="110" placeholder="What will you offer?" autocomplete="off"></label>
+     <button type="submit" class="ec-primary" id="create-mission">Prepare my business mission</button>
+     <p class="ec-form-note">Your entries stay in this browser tab and are cleared on refresh. Do not enter customer records, secrets or proprietary information.</p>
+    </form>
+   </section>
+   <section class="ec-mission" id="mission" hidden aria-labelledby="mission-heading">
+    <div class="ec-heading">
+     <div><span class="ec-eyebrow">YOUR CONNECTED BUSINESS JOURNEY</span><h1 id="mission-heading">Your Business Mission</h1><p id="mission-subtitle"></p></div>
+     <button type="button" class="ec-quiet" id="start-over">Start a new mission</button>
+    </div>
+    <div class="ec-progress" role="group" aria-label="Mission stage selector" id="mission-stages">
+     <button type="button" data-stage="discover" aria-current="step"><span>01</span> Discover</button>
+     <button type="button" data-stage="build"><span>02</span> Build</button>
+     <button type="button" data-stage="grow"><span>03</span> Grow</button>
+     <button type="button" data-stage="operate"><span>04</span> Operate</button>
+     <button type="button" data-stage="earn"><span>05</span> Earn</button>
+     <button type="button" data-stage="measure"><span>06</span> Measure</button>
+    </div>
+
+    <section class="ec-phase" id="phase-discover" aria-labelledby="discover-title">
+     <div class="ec-section-head"><span class="ec-eyebrow">01 / DISCOVER</span><h2 id="discover-title">Start with the customer and the problem.</h2><p>A structured first brief, not a claim of validated market demand.</p></div>
+     <div class="ec-two">
+      <article class="ec-surface"><h3>Business brief</h3><dl class="ec-definition"><div><dt>Business</dt><dd id="brief-name"></dd></div><div><dt>Idea</dt><dd id="brief-idea"></dd></div><div><dt>Audience to validate</dt><dd id="brief-audience"></dd></div><div><dt>Proposed offer</dt><dd id="brief-offer"></dd></div></dl></article>
+      <article class="ec-surface"><h3>First verification</h3><ol class="ec-steps"><li>Speak with potential buyers or users, with their consent.</li><li>Record the real problem and alternatives they use.</li><li>Test a clear offer without inventing demand or revenue.</li><li>Use sourced feedback before committing resources.</li></ol><p class="ec-note">Research and customer interviews are not performed automatically.</p></article>
+     </div>
+     <div class="ec-stage-footer"><button type="button" class="ec-primary" data-next="build">Continue to Build</button></div>
+    </section>
+
+    <section class="ec-phase" id="phase-build" hidden aria-labelledby="build-title">
+     <div class="ec-section-head"><span class="ec-eyebrow">02 / BUILD</span><h2 id="build-title">Make your business tangible.</h2><p>Create an original downloadable website starter and carry your brand into existing media tools.</p></div>
+     <div class="ec-two">
+      <article class="ec-surface"><h3>Your brand direction</h3><div class="ec-palette" role="group" aria-label="Choose brand color"><button type="button" data-color="blue" class="ec-color ec-color-blue" aria-pressed="true" aria-label="Navy and blue"></button><button type="button" data-color="gold" class="ec-color ec-color-gold" aria-pressed="false" aria-label="Navy and gold"></button><button type="button" data-color="teal" class="ec-color ec-color-teal" aria-pressed="false" aria-label="Teal and slate"></button></div>
+      <div class="ec-brand-preview" id="brand-preview"><span class="ec-preview-kicker">YOUR BRAND</span><strong id="preview-brand"></strong><p id="preview-offer"></p><span class="ec-preview-action">Learn more</span></div>
+      <p class="ec-note">Brand artwork is text and CSS, not a generated trademark or verified logo.</p></article>
+      <article class="ec-surface"><h3>Website starter</h3><p class="ec-soft">Download a self-contained HTML landing page with your business name, audience and offer. Review facts and rights before hosting.</p><button type="button" id="download-site" class="ec-primary">Download HTML website</button><p class="ec-note">The site is not published and has no checkout, accounts, contact collection or analytics.</p><div class="ec-tool-links"><a href="/creative/">Create original images and narrated videos</a><a href="/engage/">Refine your project brief</a></div></article>
+     </div>
+     <div class="ec-stage-footer"><button type="button" class="ec-primary" data-next="grow">Continue to Grow</button></div>
+    </section>
+
+    <section class="ec-phase" id="phase-grow" hidden aria-labelledby="grow-title">
+     <div class="ec-section-head"><span class="ec-eyebrow">03 / GROW</span><h2 id="grow-title">Prepare outreach that respects the customer.</h2><p>Produce a starting draft for your own review. MetaAutomate does not find or contact real people here.</p></div>
+     <div class="ec-two">
+      <article class="ec-surface"><h3>Outreach draft</h3><p class="ec-draft" id="outreach-draft"></p><label class="ec-checkbox"><input id="outreach-reviewed" type="checkbox"> I will verify the facts, consent, sender identity, and recipients before using this draft.</label><button type="button" class="ec-secondary" id="download-outreach" disabled>Download reviewed outreach TXT</button></article>
+      <article class="ec-surface"><h3>Growth tools and next moves</h3><ol class="ec-steps"><li>Define one intended customer segment.</li><li>Build an approved message and evidence-backed content.</li><li>Choose an appropriate distribution channel with consent.</li><li>Track replies, signups and outcomes using authorized sources.</li></ol><div class="ec-tool-links"><a href="/creative/">Image and video tools</a><a href="/automation/">Growth opportunity explorer</a><a href="/intelligence-lab/">Business Intelligence Lab</a></div></article>
+     </div>
+     <div class="ec-stage-footer"><button type="button" class="ec-primary" data-next="operate">Continue to Operate</button></div>
+    </section>
+
+    <section class="ec-phase" id="phase-operate" hidden aria-labelledby="operate-title">
+     <div class="ec-section-head"><span class="ec-eyebrow">04 / OPERATE</span><h2 id="operate-title">Put people and process in control.</h2><p>Review an operating process without activating external integrations or autonomous agents.</p></div>
+     <div class="ec-two">
+      <article class="ec-surface"><h3>Operational checklist</h3><div class="ec-review-list" id="operation-checklist"><label><input type="checkbox" data-operation="scope"> Verify the requested work and its permitted data.</label><label><input type="checkbox" data-operation="owner"> Assign a responsible human reviewer.</label><label><input type="checkbox" data-operation="access"> Check permissions, consent, and security boundaries.</label><label><input type="checkbox" data-operation="evidence"> Define receipts and measurable evidence.</label></div><button type="button" id="record-review" class="ec-secondary" disabled>Record plan review</button><p role="status" id="review-status" class="ec-note">Four checks are needed before recording review.</p></article>
+      <article class="ec-surface"><h3>Existing operations tools</h3><p class="ec-soft">MetaAutomate already has controlled browser planning, local inventory review and engineering-stage workflow contracts. Live actions remain gated.</p><div class="ec-tool-links"><a href="/workspace/">Business workflow planner</a><a href="/workspace/#work">Review inventory CSV</a><a href="/command/">Return to Command Center</a></div><p class="ec-note">Marking this review never sends messages, changes inventory, connects services, or deploys anything.</p></article>
+     </div>
+     <div class="ec-stage-footer"><button type="button" class="ec-primary" data-next="earn">Continue to Earn</button></div>
+    </section>
+
+    <section class="ec-phase" id="phase-earn" hidden aria-labelledby="earn-title">
+     <div class="ec-section-head"><span class="ec-eyebrow">05 / EARN</span><h2 id="earn-title">Give the offer an economic foundation.</h2><p>Explore unit economics with your own hypothetical inputs. This is not a payment system or verified profit.</p></div>
+     <div class="ec-two">
+      <article class="ec-surface"><h3>Illustrative unit economics</h3><div class="ec-form-grid"><label>Currency<select id="currency"><option value="NGN">NGN</option><option value="QAR">QAR</option><option value="USD">USD</option></select></label><label>Planned price<input id="unit-price" type="number" min="0" max="1000000000" step="0.01" placeholder="0.00"></label><label>Estimated direct cost<input id="unit-cost" type="number" min="0" max="1000000000" step="0.01" placeholder="0.00"></label><label>Estimated acquisition cost<input id="acq-cost" type="number" min="0" max="1000000000" step="0.01" placeholder="0.00"></label></div><button id="calculate-value" type="button" class="ec-secondary">Calculate estimate</button><p id="value-result" class="ec-value" role="status">Enter your own amounts to calculate an illustrative contribution per sale.</p></article>
+      <article class="ec-surface"><h3>Responsible selling</h3><ol class="ec-steps"><li>Validate price and willingness to pay with real customers.</li><li>Review taxes, processing fees, returns and other costs separately.</li><li>Choose a verified merchant provider available in the business's jurisdiction.</li><li>Never receive payment until the seller account and approval controls are accepted.</li></ol><p class="ec-note">Checkout, billing, payment collection, subscriptions and bank transfers are not active.</p></article>
+     </div>
+     <div class="ec-stage-footer"><button type="button" class="ec-primary" data-next="measure">Continue to Measure</button></div>
+    </section>
+
+    <section class="ec-phase" id="phase-measure" hidden aria-labelledby="measure-title">
+     <div class="ec-section-head"><span class="ec-eyebrow">06 / MEASURE</span><h2 id="measure-title">Know what was prepared and what still needs proof.</h2><p>Export a truthful record of your local work and the next decisions to verify.</p></div>
+     <div class="ec-metrics" aria-label="Current local preparation status"><div><strong id="metric-brief">1</strong><span>Draft brief</span></div><div><strong id="metric-site">0</strong><span>HTML exports</span></div><div><strong id="metric-outreach">0</strong><span>Reviewed outreach exports</span></div><div><strong id="metric-reviewed">0</strong><span>Operational reviews</span></div></div>
+     <div class="ec-two"><article class="ec-surface"><h3>Next evidence to collect</h3><label for="evidence-note">What did you actually learn? <span class="ec-small">(optional, non-sensitive)</span></label><textarea id="evidence-note" maxlength="400" rows="4" placeholder="Record a source you can verify later, without identifying a real customer."></textarea><p class="ec-note">This field is a user assertion, not an independently verified measurement.</p><button type="button" class="ec-primary" id="download-report">Download business mission JSON</button></article>
+     <article class="ec-surface"><h3>Your next milestone</h3><ol class="ec-steps"><li>Verify that the proposed offer solves a real customer problem.</li><li>Review the website draft, brand rights and disclosures.</li><li>Obtain approval for any real outreach or processing.</li><li>Measure outcomes using records from authorized systems.</li></ol><div class="ec-tool-links"><a href="/intelligence-lab/">Explore measurement principles</a><a href="/command/">Return to Command Center</a></div></article></div>
+    </section>
+   </section>
+   <p role="status" aria-live="polite" id="action-status" class="ec-status"></p>
+  </main>
+ </div>
+</div>
+</body>
+</html>
