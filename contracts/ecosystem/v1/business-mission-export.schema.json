@@ -1,0 +1,210 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MetaAutomate local business mission export v1",
+  "description": "Browser-only user-supplied planning artifact, never proof of customers, revenue, deployment, operations, or model inference.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "kind",
+    "source",
+    "createdAt",
+    "exportedAt",
+    "business",
+    "progress",
+    "estimatedUnitEconomics",
+    "userEnteredEvidenceNote",
+    "assertions",
+    "nextReview"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "kind": {
+      "const": "META_AUTOMATE_LOCAL_BUSINESS_MISSION"
+    },
+    "source": {
+      "const": "browser-local"
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "exportedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "business": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "idea",
+        "audienceToValidate",
+        "proposedOffer",
+        "brandPalette"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "idea": {
+          "type": "string",
+          "minLength": 12,
+          "maxLength": 500
+        },
+        "audienceToValidate": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "proposedOffer": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 110
+        },
+        "brandPalette": {
+          "enum": [
+            "blue",
+            "gold",
+            "teal"
+          ]
+        }
+      }
+    },
+    "progress": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "websiteDraftExports",
+        "outreachDraftExports",
+        "operationalPlanReviewedLocally",
+        "currentStage"
+      ],
+      "properties": {
+        "websiteDraftExports": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "outreachDraftExports": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "operationalPlanReviewedLocally": {
+          "type": "boolean"
+        },
+        "currentStage": {
+          "enum": [
+            "discover",
+            "build",
+            "grow",
+            "operate",
+            "earn",
+            "measure"
+          ]
+        }
+      }
+    },
+    "estimatedUnitEconomics": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "currency",
+            "plannedPrice",
+            "estimatedDirectCost",
+            "estimatedAcquisitionCost",
+            "estimatedUnitContribution",
+            "verified"
+          ],
+          "properties": {
+            "currency": {
+              "enum": [
+                "NGN",
+                "QAR",
+                "USD"
+              ]
+            },
+            "plannedPrice": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1000000000
+            },
+            "estimatedDirectCost": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1000000000
+            },
+            "estimatedAcquisitionCost": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1000000000
+            },
+            "estimatedUnitContribution": {
+              "type": "number"
+            },
+            "verified": {
+              "const": false
+            }
+          }
+        }
+      ]
+    },
+    "userEnteredEvidenceNote": {
+      "type": "string",
+      "maxLength": 400
+    },
+    "assertions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "independentlyVerified",
+        "aiModelInferenceUsed",
+        "customerContacted",
+        "websitePublished",
+        "paymentTaken",
+        "thirdPartyIntegrationUsed",
+        "productionReady"
+      ],
+      "properties": {
+        "independentlyVerified": {
+          "const": false
+        },
+        "aiModelInferenceUsed": {
+          "const": false
+        },
+        "customerContacted": {
+          "const": false
+        },
+        "websitePublished": {
+          "const": false
+        },
+        "paymentTaken": {
+          "const": false
+        },
+        "thirdPartyIntegrationUsed": {
+          "const": false
+        },
+        "productionReady": {
+          "const": false
+        }
+      }
+    },
+    "nextReview": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 5
+      },
+      "minItems": 1,
+      "maxItems": 10
+    }
+  }
+}
