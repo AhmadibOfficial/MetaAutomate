@@ -34,11 +34,11 @@ def test_new_creative_workbench_has_all_real_destinations_and_right_brand():
     hp=parse("index.html")
     sp=parse("services/index.html")
     cp=parse("creative/index.html")
-    assert "/creative/" in hp.links
+    assert "/creative/" not in hp.links  # Temporary homepage notice; direct tools preserved.
     assert "/creative/" in sp.links
     assert "/services/#experience" in cp.links
     assert "/engage/?service=Product%20Design%20%26%20Experience" in cp.links
-    assert "Image Studio &amp; Video Projects" in home
+    assert "Under development" in home
     assert "Create a branded image now" in services
     assert "WORKING IMAGE CREATOR" in creative
     assert "Create original business graphics" in creative

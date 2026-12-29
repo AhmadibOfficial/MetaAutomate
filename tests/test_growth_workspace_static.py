@@ -50,9 +50,9 @@ def content():
 
 def test_static_demo_is_navigable_and_discoverable_but_not_live():
     html, css, js, p = content()
-    assert (ROOT / "apps/site/index.html").read_text().count(
-        'href="/automation/"'
-    ) == 1
+    home = (ROOT / "apps/site/index.html").read_text()
+    assert "Under development" in home
+    assert 'href="/automation/"' not in home
     assert p.scripts == ["/automation/engine-snapshot.js", "/automation/workspace.js"]
     assert "/automation/workspace.css" in p.links
     assert len(p.ids) == len(set(p.ids))

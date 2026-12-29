@@ -42,7 +42,7 @@ def test_industry_expansion_is_navigation_not_customer_automation():
     assert 'id="more-industries"' in WORK
     assert "Object.assign(industries, extraIndustries)" in JS
     assert "objectiveFamilies[selectedGoal].steps.map" in JS
-    assert "Every industry. One simple starting point." in HOME
+    assert "Under development" in HOME
 
 def test_security_review_and_local_only_boundaries():
     assert "connect-src 'none'" in WORK
@@ -79,5 +79,5 @@ def test_unique_ids_and_all_assets_local():
     linked_ids = set(re.findall(r'\$\("([a-z0-9-]+)"\)', JS))
     page_ids = set(re.findall(r'\bid="([^"]+)"', WORK))
     assert linked_ids <= page_ids, linked_ids - page_ids
-    assert 'href="/creative/"' in HOME
-    assert 'href="/engage/#project-chat-input"' in HOME
+    assert 'href="/creative/"' not in HOME
+    assert 'href="/engage/#project-chat-input"' not in HOME

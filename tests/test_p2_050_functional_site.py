@@ -107,12 +107,11 @@ def test_ai_tasks_produce_copyable_results_without_conversation_download():
 def test_product_homepage_launches_focused_workflows_without_losing_real_tools():
     html=read("index.html")
     workspace=read("workspace/index.html")
-    assert 'href="/workspace/"' in html
-    assert 'id="solutions"' in html
-    for sector in ("sales", "healthcare", "realestate", "retail", "cloud"):
-        assert f"/workspace/?sector={sector}#home" in html
-    assert 'href="/creative/"' in html
-    assert 'href="/engage/#project-chat-input"' in html
+    assert "Under development" in html
+    assert 'href="/workspace/"' not in html
+    assert 'href="/creative/"' not in html
+    assert 'href="/engage/#project-chat-input"' not in html
+    assert "What would you like" in workspace
     assert 'src="/assets/campaign-engine.js"' in workspace
     assert 'id="inventory-file"' in workspace
     assert 'id="draft-text"' in workspace

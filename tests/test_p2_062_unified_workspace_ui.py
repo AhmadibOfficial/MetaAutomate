@@ -106,11 +106,9 @@ def test_real_stock_engine_and_human_draft_guard(source):
 def test_focused_public_homepage_links_all_five_industries():
     home = (ROOT / "apps/site/index.html").read_text("utf-8")
     css = (ROOT / "apps/site/assets/focused-home.css").read_text("utf-8")
-    assert "Real business challenges." in home
-    assert "Every industry." in home
-    assert "/workspace/" in home
-    for key in ("sales", "healthcare", "realestate", "retail", "cloud"):
-        assert '/workspace/?sector=' + key + '#home' in home
+    assert "Under development" in home
+    assert "/workspace/" not in home
+    assert 'href="/assets/metaautomate-mark.webp"' in home
     assert "connect-src 'none'" in home
     assert 'href="/assets/focused-home.css"' in home
     assert "min-width:0" not in css or "solution-grid" in css

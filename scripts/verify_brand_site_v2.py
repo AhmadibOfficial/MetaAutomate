@@ -57,16 +57,15 @@ def test_desktop(browser, errors, external, observations):
     page.on("pageerror", lambda err: errors.append(str(err)))
 
     assert page.goto(BASE + "/", wait_until="load").status == 200
-    expect(page).to_have_title("MetaAutomate — Solve real business challenges")
-    expect(page.get_by_role("heading", level=1)).to_contain_text("Real business challenges.")
-    expect(page.locator("#solutions .solution")).to_have_count(5)
-    expect(page.locator(".how li")).to_have_count(3)
-    expect(page.locator('a[href="/workspace/"]').first).to_be_visible()
+    expect(page).to_have_title("MetaAutomate Business Automation | Under development")
+    expect(page.get_by_role("heading", level=1)).to_have_text("Under development")
+    expect(page.get_by_role("heading", name="Under development", exact=True)).to_be_visible()
+    expect(page.locator(".how li")).to_have_count(0)
+    expect(page.locator('a[href="/workspace/"]')).to_have_count(0)
     assert_mark(page, ".logo img")
     has_ax_role(page, "banner")
-    has_ax_role(page, "navigation")
     has_ax_role(page, "main")
-    has_ax_role(page, "heading", "Real business challenges")
+    has_ax_role(page, "heading", "Under development")
     has_ax_role(page, "contentinfo")
     expect(page.locator("a.skip")).to_have_count(1)
     page.keyboard.press("Tab")
@@ -75,7 +74,7 @@ def test_desktop(browser, errors, external, observations):
     assert urlsplit(page.url).fragment == "main"
     no_overflow(page, "desktop homepage")
     page.screenshot(path=str(ART / "metaautomate-global-home-desktop.png"), full_page=True)
-    observations["home"] = {"five_sector_shortcuts": True, "skip_link_keyboard": True}
+    observations["home"] = {"under_development_notice": True, "skip_link_keyboard": True}
 
     assert page.goto(BASE + "/workspace/", wait_until="load").status == 200
     expect(page.locator("[data-goal]")).to_have_count(5)
@@ -157,7 +156,7 @@ def test_mobile(browser, errors, external, observations):
         page.route("**/*", lambda route: local_route(route, external))
         page.on("pageerror", lambda err: errors.append(str(err)))
         assert page.goto(BASE + "/", wait_until="load").status == 200
-        expect(page.locator("#solutions .solution")).to_have_count(5)
+        expect(page.get_by_role("heading", name="Under development", exact=True)).to_be_visible()
         no_overflow(page, f"home {width}px")
         assert page.goto(BASE + "/workspace/", wait_until="load").status == 200
         expect(page.locator("#menu-toggle")).to_be_visible()

@@ -42,37 +42,32 @@ def page(path: str) -> PageStructure:
     return parser
 
 
-def test_homepage_communicates_five_real_challenges_without_false_delivery_claims():
+def test_homepage_under_development_notice_has_no_unverified_claims():
     html = (SITE / "index.html").read_text()
     p = page("index.html")
-    assert "Real business challenges." in html
-    assert "Clear next steps." in html
-    assert "Development preview" in html
-    assert "not an autonomous customer service" in html
-    assert {"main", "solutions", "how"} <= p.ids
-    assert "/workspace/" in p.refs
-    assert "/engage/#project-chat-input" in p.refs
-    assert "/creative/" in p.refs
-    assert "#solutions" in p.refs
-    assert "#how" in p.refs
+    assert "<h1>Under development</h1>" in html
+    assert "MetaAutomate Business Automation" in html
+    assert "connect-src 'none'" in html
+    assert "script-src 'none'" in html
+    assert not p.scripts and not p.forms
+    assert "main" in p.ids
+    assert set(p.refs) == {"#main", "/"}
 
-def test_five_industry_sector_paths_map_to_workspace():
-    html = (SITE / "index.html").read_text()
-    assert html.count('class="solution"') == 5
+
+def test_workspace_sector_shortcuts_remain_available_directly():
+    html = (SITE / "workspace/index.html").read_text()
     for key in ("sales", "healthcare", "realestate", "retail", "cloud"):
-        assert f"/workspace/?sector={key}#home" in html
-    for name in ("Sales &amp; Customers", "Healthcare", "Real Estate",
-                 "Retail &amp; Inventory", "Cloud &amp; Enterprise IT"):
-        assert name in html
-    assert "Specialized integrations remain under development." in html
+        assert f'data-sector="{key}"' in html
+    assert (SITE / "assets/unified-workspace.js").is_file()
 
-def test_home_has_small_solutions_list_instead_of_large_capability_catalog():
+
+def test_home_notice_does_not_advertise_unimplemented_capabilities():
     html = (SITE / "index.html").read_text()
-    assert 'class="solution-grid"' in html
     assert 'class="capability-card' not in html
-    assert 'class="focus-sector-card"' not in html
-    assert "Nine" not in html
-    assert "review" in html.lower() and "workspace" in html.lower()
+    assert 'class="solution-grid"' not in html
+    assert 'class="operation-tab' not in html
+    assert 'href="/automation/"' not in html
+
 
 def test_evolution_roadmap_distinguishes_delivery_from_long_term_aspiration():
     html = (SITE / "company/index.html").read_text(encoding="utf-8")
@@ -88,33 +83,29 @@ def test_evolution_roadmap_distinguishes_delivery_from_long_term_aspiration():
     assert "International readiness" in html
 
 
-def test_three_plain_language_steps_replace_seven_technical_tabs():
+def test_home_notice_has_no_workflow_controls():
     html = (SITE / "index.html").read_text()
-    assert 'class="how"' in html
-    assert '<strong>Choose</strong>' in html
-    assert '<strong>Plan</strong>' in html
-    assert '<strong>Review</strong>' in html
-    assert html.count('class="operation-tab') == 0
-    assert 'src="/assets/site.js"' not in html
+    assert "Under development" in html
+    assert '<button' not in html
+    assert '<form' not in html
+    assert '<script' not in html
+
 
 def test_deep_links_survive_without_restoring_old_sections():
     html = (SITE / "index.html").read_text()
     for anchor in ('id="solutions"', 'id="workspace-demo"',
                    'id="platform"', 'id="services"', 'id="industries"'):
         assert anchor in html
-    for href in ('href="/workspace/"', 'href="/creative/"',
-                 'href="/engage/#project-chat-input"'):
-        assert href in html
-    assert "No confusing dashboards or inflated AI claims." in html
+    for route in ("workspace", "creative", "engage"):
+        assert (SITE/route/"index.html").is_file()
+
 
 def test_workspace_route_is_truthfully_scoped_to_local_preview():
-    html = (SITE / "index.html").read_text()
     app = (SITE / "workspace/index.html").read_text()
-    assert "browser-local development preview" in html
     assert "Nothing is uploaded, published" in app
     assert "Do not include names, patient records" in app
     assert "What would you like" in app
-    assert "not a fake screenshot" not in html.lower()
+
 
 def test_brand_and_navigation_preserve_existing_service_pages():
     for p in ("index.html", "services/index.html",
@@ -123,9 +114,8 @@ def test_brand_and_navigation_preserve_existing_service_pages():
         structure = page(p)
         assert "/assets/metaautomate-mark.webp" in html
         if p == "index.html":
-            assert "/workspace/" in structure.refs
-            assert "#solutions" in structure.refs
-            assert "#how" in structure.refs
+            assert set(structure.refs) == {"#main", "/"}
+            assert "Under development" in html
             assert 'class="product-tools shell"' not in html
         elif p == "engage/index.html":
             assert "/" in structure.refs
