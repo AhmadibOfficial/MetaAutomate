@@ -17,7 +17,7 @@ def load(name):
 local = load('verify_local_gate')
 release = load('verify_release_gate')
 SAFE = {'services': [{'type': 'web', 'runtime': 'static',
-                      'staticPublishPath': './apps/site', 'autoDeployTrigger': 'off'}]}
+                      'staticPublishPath': './apps/public-hold', 'autoDeployTrigger': 'off'}]}
 
 
 def test_release_gate_fail_closed_on_ci_errors():
@@ -30,7 +30,7 @@ def test_release_gate_fail_closed_on_ci_errors():
 @pytest.mark.parametrize('mutations', [
     {'runtime': 'docker'}, {'autoDeployTrigger': 'commit'},
     {'envVars': []}, {'startCommand': 'uvicorn app.main:app'},
-    {'staticPublishPath': './apps/api'}, {'previews': {}},
+    {'staticPublishPath': './apps/api'}, {'staticPublishPath': './apps/site'}, {'previews': {}},
 ])
 def test_release_policy_blocks_unsafe_blueprints(mutations):
     assert release.evaluate('success', 'success', {'services': [{**SAFE['services'][0], **mutations}]})
