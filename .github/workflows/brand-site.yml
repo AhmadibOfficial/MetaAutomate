@@ -5,6 +5,9 @@ on:
     branches: [main]
     paths:
       - "apps/site/**"
+      - "apps/public-hold/**"
+      - "tests/test_public_hold.py"
+      - "scripts/verify_public_hold_browser.py"
       - "scripts/verify_brand_site_v2.py"
       - "scripts/verify_unified_workspace_browser.py"
       - "render.yaml"
@@ -13,6 +16,9 @@ on:
     branches: [feat/global-company-experience-v2, main]
     paths:
       - "apps/site/**"
+      - "apps/public-hold/**"
+      - "tests/test_public_hold.py"
+      - "scripts/verify_public_hold_browser.py"
       - "scripts/verify_brand_site_v2.py"
       - "render.yaml"
       - ".github/workflows/brand-site.yml"
@@ -46,7 +52,7 @@ jobs:
           assert len(config["services"])==1
           site=config["services"][0]
           assert site["runtime"]=="static"
-          assert site["staticPublishPath"]=="./apps/site"
+          assert site["staticPublishPath"]=="./apps/public-hold"
           assert site["autoDeployTrigger"]=="off"
           assert "envVars" not in site
           assert "disk" not in site
@@ -89,6 +95,18 @@ jobs:
         run: |
           python -m pip install 'playwright>=1.55,<2'
           python -m playwright install --with-deps chromium
+      - name: Verify temporary public website and all social logos
+        run: |
+          python -m pip install pytest
+          python -m pytest -q tests/test_public_hold.py
+          python -m http.server 18082 --bind 127.0.0.1 --directory apps/public-hold >/tmp/meta-public-hold.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          for i in $(seq 1 25); do
+            if curl -fsS http://127.0.0.1:18082/ >/dev/null; then break; fi
+            sleep 1
+          done
+          python scripts/verify_public_hold_browser.py
       - name: Test global homepage, services, company, project brief and responsive layouts
         run: |
           python -m http.server 18080 --bind 127.0.0.1 --directory apps/site >/tmp/meta-site-http.log 2>&1 &

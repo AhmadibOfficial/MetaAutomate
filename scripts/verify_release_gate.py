@@ -30,7 +30,7 @@ def evaluate(ci_result: str, recovery_result: str, config: dict) -> list[str]:
         return failures
     if site.get('type') != 'web' or site.get('runtime') != 'static':
         failures.append('Render blueprint must never define an API or dynamic service')
-    if site.get('staticPublishPath') != './apps/site':
+    if site.get('staticPublishPath') != './apps/public-hold':
         failures.append('Render static publish path differs from reviewed website')
     if site.get('autoDeployTrigger') != 'off':
         failures.append('Render automatic deployments must be disabled')

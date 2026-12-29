@@ -6,7 +6,7 @@ services:
     name: metaautomate
     runtime: static
     buildCommand: echo "MetaAutomate static website ready"
-    staticPublishPath: ./apps/site
+    staticPublishPath: ./apps/public-hold
     autoDeployTrigger: 'off'
     headers:
       - path: /*
