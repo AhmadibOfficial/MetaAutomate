@@ -1,41 +1,152 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta name="referrer" content="no-referrer">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#081c36">
-<meta name="description" content="MetaAutomate Business Automation is under development. Connect with MetaAutomate on our social channels.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; script-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'">
-<title>MetaAutomate Business Automation | Under development</title>
-<link rel="icon" type="image/webp" href="/assets/metaautomate-mark.webp">
-<link rel="stylesheet" href="/assets/hold.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f7f9fc">
+  <meta name="description" content="Explore MetaAutomate Growth Autopilot: a guided view of business performance, customer journeys and responsible automation, using illustrative figures.">
+  <title>Growth Autopilot — MetaAutomate | Product Preview</title>
+  <link rel="icon" href="/assets/metaautomate-mark.webp" type="image/webp">
+  <link rel="stylesheet" href="/automation/workspace.css">
+  <script defer src="/automation/engine-snapshot.js"></script>
+  <script defer src="/automation/workspace.js"></script>
 </head>
 <body>
-<main class="page" id="main">
-  <header class="brand"><img src="/assets/metaautomate-mark.webp" width="64" height="64" alt=""><span>Meta<strong>Automate</strong></span></header>
-  <p class="eyebrow">BUSINESS AUTOMATION</p>
-  <h1>Under development</h1>
-  <p class="intro">We are building the next MetaAutomate experience.</p>
-  <div class="actions">
-<a href="mailto:metaautomating@gmail.com?subject=MetaAutomate%20waitlist&amp;body=Hello%20MetaAutomate%2C%0D%0A%0D%0APlease%20add%20me%20to%20the%20waitlist%20and%20email%20me%20when%20MetaAutomate%20launches.%0D%0A%0D%0AThank%20you.">Join the Waitlist</a>
-<a href="mailto:metaautomating@gmail.com?subject=MetaAutomate%20business%20enquiry">Contact Us</a>
+<a class="skip" href="#workspace-main">Skip to the workspace</a>
+<div class="notice" role="status"><strong>Growth Autopilot / Product Preview</strong><span>Explore sales intelligence and workflow decisions. Figures are illustrative; customer accounts are not connected. Free access requires no sign-in or payment.</span></div>
+<header class="topbar">
+  <a class="brand" href="/" aria-label="MetaAutomate, go to home">
+    <img src="/assets/metaautomate-mark.webp" width="43" height="43" alt="">
+    <span><strong>Meta<span>Automate</span></strong><small>GROWTH AUTOPILOT</small></span>
+  </a>
+  <div class="toplinks"><span class="mode"><span aria-hidden="true" class="dot"></span> FREE TO EXPLORE</span><a href="/#solutions">Solutions</a><a href="/engage/">Contact</a></div>
+</header>
+<div class="layout">
+  <aside class="sidebar" aria-label="Workspace sections">
+    <div class="sidebar-title">YOUR WORKSPACE <small>Sales intelligence and automation</small></div>
+    <nav aria-label="Automation workspace views" class="sidebar-menu" role="tablist" aria-orientation="vertical">
+      <button type="button" id="tab-overview" class="workspace-nav is-active" role="tab" aria-controls="panel-overview" aria-selected="true" tabindex="0" data-view="overview"><span aria-hidden="true">◈</span> Overview</button>
+      <button type="button" id="tab-automations" class="workspace-nav" role="tab" aria-controls="panel-automations" aria-selected="false" tabindex="-1" data-view="automations"><span aria-hidden="true">⇄</span> Automations <span class="nav-counter" id="nav-count">4</span></button>
+      <button type="button" id="tab-value" class="workspace-nav" role="tab" aria-controls="panel-value" aria-selected="false" tabindex="-1" data-view="value"><span aria-hidden="true">↗</span> Value &amp; goals</button>
+      <button type="button" id="tab-setup" class="workspace-nav" role="tab" aria-controls="panel-setup" aria-selected="false" tabindex="-1" data-view="setup"><span aria-hidden="true">☷</span> Getting started</button>
+    </nav>
+    <div class="sidebar-foot">
+      <strong>Designed for decisions that matter.</strong>
+      <p>Explore how customer journeys, business goals and human-approved workflows come together in one experience.</p>
+      <a href="/engage/#project-chat-input">Discuss a real project <span aria-hidden="true">↗</span></a>
+    </div>
+  </aside>
+  <main id="workspace-main" class="main">
+    <div class="page-intro">
+      <div>
+        <p class="kicker">CUSTOMER EXPERIENCE / 01</p>
+        <h1>Your business growth, <span>made clearer.</span></h1>
+        <p class="intro">Explore a business scenario, choose your growth goal and review recommendations powered by our automation engine. Free to explore—no account or card required. Dollar figures are illustrative, not actual sales or currency conversions.</p>
+      </div>
+      <span class="environment"><span aria-hidden="true">○</span> Interactive product preview</span>
+    </div>
+
+    <section class="configuration" aria-labelledby="configuration-title">
+      <h2 id="configuration-title" class="section-label">01 / Understand your business</h2>
+      <div class="config-grid">
+        <label class="field">Business example
+          <select id="business-select">
+            <option value="academy_demo">Training &amp; courses · Academy scenario</option>
+            <option value="bespoke_demo">Fashion &amp; tailoring · Bespoke scenario</option>
+          </select>
+        </label>
+        <label class="field">Your main goal
+          <select id="goal-select">
+            <option value="contribution">Improve contribution after marketing</option>
+            <option value="repeat">Grow repeat purchases</option>
+            <option value="orders">Understand completed orders</option>
+          </select>
+        </label>
+        <div class="connection">
+          <span>Business integrations</span>
+          <strong><span aria-hidden="true" class="off-dot"></span> In development</strong>
+          <small>Commerce · social · CRM · payments: authorization required</small>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-overview" role="tabpanel" aria-labelledby="tab-overview" class="view">
+      <div class="view-head"><div><p class="kicker">02 / Business pulse</p><h2>See the work that matters.</h2><p id="goal-explainer">Explore revenue, variable costs and the contribution that remains after marketing.</p></div><span class="scope-tag">BUSINESS INSIGHTS / EXAMPLE FIGURES</span></div>
+      <div class="stat-grid">
+        <article class="stat"><span>Revenue scenario</span><strong id="stat-sales" aria-live="polite">—</strong><small>Illustrative purchase activity</small></article>
+        <article class="stat"><span>After variable &amp; marketing costs</span><strong id="stat-contribution" aria-live="polite">—</strong><small>Modeled contribution · not net profit</small></article>
+        <article class="stat"><span>Return orders</span><strong id="stat-repeat" aria-live="polite">—</strong><small>Modeled customer journey</small></article>
+        <article class="stat"><span>Review-ready proposals</span><strong id="stat-queue" aria-live="polite">—</strong><small>Never sent or scheduled</small></article>
+      </div>
+      <div class="split">
+        <article class="surface">
+          <div class="surface-head"><h3>Understand your business economics</h3><span>PERFORMANCE INSIGHTS</span></div>
+          <p class="body-copy">Sales are not profit. The example subtracts invented direct costs and marketing spend before comparing results with a goal.</p>
+          <div class="ledger">
+            <div><span>Illustrative revenue</span><strong id="ledger-sales">—</strong></div>
+            <div><span>Variable costs</span><strong id="ledger-cost">—</strong></div>
+            <div><span>Marketing spend</span><strong id="ledger-spend">—</strong></div>
+            <div class="ledger-total"><span>Modeled contribution</span><strong id="ledger-result">—</strong></div>
+          </div>
+        </article>
+        <article class="surface">
+          <div class="surface-head"><h3>Next best review</h3><span>HUMAN IN CONTROL</span></div>
+          <p class="body-copy" id="opportunity-copy">Explore a customer follow-up workflow and the approval steps that protect each interaction.</p>
+          <div class="step-cards">
+            <div><b>01</b><span>Identify an event</span></div>
+            <div><b>02</b><span>Check consent and provider rules</span></div>
+            <div><b>03</b><span>Present a draft for review</span></div>
+          </div>
+          <button class="primary-btn" type="button" id="open-queue">Explore the review queue <span aria-hidden="true">↗</span></button>
+        </article>
+      </div>
+    </section>
+
+    <section id="panel-automations" role="tabpanel" aria-labelledby="tab-automations" class="view" hidden>
+      <div class="view-head"><div><p class="kicker">03 / Automation studio</p><h2>Automate carefully. Keep control.</h2><p>Recommendations reflect your selected business goal, with consent, provider safeguards and human review built into the decision path.</p></div><span class="scope-tag">REVIEW-LED AUTOMATION</span></div>
+      <div class="queue-summary"><span id="queue-ready">0 for review</span><span id="queue-deferred">0 outside goal</span><span id="queue-suppressed">0 suppressed</span><span>0 messages sent</span></div>
+      <div class="queue" id="automation-queue" aria-label="Synthetic automation proposals"></div>
+      <div class="inspection" id="inspection-panel" role="region" aria-label="Automation inspection result" aria-live="polite">
+        Select <strong>View workflow</strong> to see why a proposed action is ready for review or held by a safeguard.
+      </div>
+    </section>
+
+    <section id="panel-value" role="tabpanel" aria-labelledby="tab-value" class="view" hidden>
+      <div class="view-head"><div><p class="kicker">04 / Measure value</p><h2>Know what could be worth improving.</h2><p>A subscription should create measurable, incremental value—not promise guaranteed sales.</p></div><span class="scope-tag">ILLUSTRATION ONLY</span></div>
+      <div class="split">
+        <article class="surface goal-card">
+          <h3>Explore your growth goal</h3>
+          <label for="target-slider" class="slider-label">Target contribution after marketing <strong id="goal-target">—</strong></label>
+          <input id="target-slider" type="range" min="5000" max="50000" step="500" value="20000">
+          <div class="goal-progress" role="progressbar" id="goal-progress" aria-label="Illustrative progress toward a monthly business goal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="goal-bar"></span></div>
+          <div class="goal-numbers"><span id="goal-current">—</span><span id="goal-gap">—</span></div>
+          <p class="fine">This changes a local example target only. It never saves a business goal or creates a financial record.</p>
+        </article>
+        <article class="surface">
+          <h3>How business value is measured</h3>
+          <div class="value-metrics"><div><strong>Time saved</strong><span>Requires observed staff time before and after</span></div><div><strong>Incremental revenue</strong><span>Needs a defensible baseline or controlled comparison</span></div><div><strong>Contribution after fees</strong><span>Subtract delivery, advertising, software and service costs</span></div></div>
+          <p class="fine">Meaningful results require verified customer outcomes. Example figures are not claims of client revenue or profitability.</p>
+        </article>
+      </div>
+      <div class="surface pricing">
+        <div><h3>Built for measurable business value</h3><p>From better customer journeys to clearer performance insight, Growth Autopilot is designed around the outcomes businesses care about. Subscription access requires a separate commercial launch.</p></div>
+        <div class="plans"><div><b>Clarity</b><strong>Know your numbers</strong><small>Understand contribution after costs</small></div><div><b>Control</b><strong>Review every step</strong><small>Governed customer journeys</small></div><div><b>Growth</b><strong>Learn what works</strong><small>Evidence-led decisions</small></div></div>
+      </div>
+    </section>
+
+    <section id="panel-setup" role="tabpanel" aria-labelledby="tab-setup" class="view" hidden>
+      <div class="view-head"><div><p class="kicker">05 / Getting started</p><h2>Business setup should take minutes, not expertise.</h2><p>Explore a straightforward path from business goals to governed automation. Secure account connections and activation are still in development.</p></div><span class="scope-tag">ONBOARDING EXPERIENCE</span></div>
+      <div class="setup-list">
+        <article><b>01</b><div><h3>Choose your business and outcome</h3><p>Set a business type and a meaningful sales, retention or contribution goal. Explore how it works above with illustrative figures.</p></div><span>Explore now</span></article>
+        <article><b>02</b><div><h3>Connect services with permission</h3><p>In a future independently authorized release: least-privilege commerce, messaging and social connections, with consent controls.</p></div><span>In development</span></article>
+        <article><b>03</b><div><h3>Review, activate and measure</h3><p>Approve specific actions under verified safeguards, prevent duplicate messages, and assess real incremental business value.</p></div><span>In development</span></article>
+      </div>
+      <div class="setup-warning"><strong>Responsible automation by design</strong><p>Live business connections, customer communications, subscriptions and payments require verified security controls, customer authorization and explicit service activation. The current product preview does not execute those actions.</p></div>
+    </section>
+
+    <footer class="workspace-footer"><span>MetaAutomate / Engineering thoughtful experiences</span><span>ILLUSTRATIVE FIGURES · NO CONNECTED CUSTOMER ACCOUNTS OR LIVE TRANSACTIONS</span></footer>
+  </main>
 </div>
-<p class="note">Send the email draft to join the waitlist or contact us.<br><span>metaautomating@gmail.com</span></p>
-  <section class="social" aria-labelledby="social-heading">
-    <h2 id="social-heading">Connect with us</h2>
-    <ul>
-      <li><a href="https://youtube.com/@MetaAutomate" target="_blank" rel="noopener noreferrer"><span class="icon youtube"><img src="/assets/youtube.svg" width="23" height="23" alt=""></span><span><strong>YouTube</strong><small>@MetaAutomate</small></span></a></li>
-      <li><a href="https://www.linkedin.com/company/meta-automate" target="_blank" rel="noopener noreferrer"><span class="icon linkedin"><img src="/assets/linkedin.svg" width="23" height="23" alt=""></span><span><strong>LinkedIn</strong><small>meta-automate</small></span></a></li>
-      <li><a href="https://instagram.com/meta_automate" target="_blank" rel="noopener noreferrer"><span class="icon instagram"><img src="/assets/instagram.svg" width="23" height="23" alt=""></span><span><strong>Instagram</strong><small>@meta_automate</small></span></a></li>
-      <li><a href="https://twitter.com/MetaAutomate" target="_blank" rel="noopener noreferrer"><span class="icon x"><img src="/assets/x.svg" width="23" height="23" alt=""></span><span><strong>X</strong><small>@MetaAutomate</small></span></a></li>
-      <li><a href="https://facebook.com/MetaAutomate" target="_blank" rel="noopener noreferrer"><span class="icon facebook"><img src="/assets/facebook.svg" width="23" height="23" alt=""></span><span><strong>Facebook</strong><small>MetaAutomate</small></span></a></li>
-      <li><a href="https://tiktok.com/@metaautomate" target="_blank" rel="noopener noreferrer"><span class="icon tiktok"><img src="/assets/tiktok.svg" width="23" height="23" alt=""></span><span><strong>TikTok</strong><small>@metaautomate</small></span></a></li>
-      <li><a href="https://whatsapp.com/channel/0029VbDSQMdBqbr1vqRyYR2U" target="_blank" rel="noopener noreferrer"><span class="icon whatsapp"><img src="/assets/whatsapp.svg" width="23" height="23" alt=""></span><span><strong>WhatsApp</strong><small>Meta Automate channel</small></span></a></li>
-      <li><a href="https://t.me/Meta_Automate" target="_blank" rel="noopener noreferrer"><span class="icon telegram"><img src="/assets/telegram.svg" width="23" height="23" alt=""></span><span><strong>Telegram</strong><small>@Meta_Automate</small></span></a></li>
-    </ul>
-  </section>
-  <footer>MetaAutomate · Intelligence · Creation · Automation</footer>
-</main>
 </body>
 </html>
