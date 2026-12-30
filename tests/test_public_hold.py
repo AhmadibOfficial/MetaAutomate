@@ -42,7 +42,7 @@ def test_only_existing_social_links_and_local_assets():
     text = (HOLD/"index.html").read_text()
     p = Notice()
     p.feed(text)
-    assert p.links == known
+    assert p.links == known | set(["mailto:metaautomating@gmail.com?subject=MetaAutomate%20waitlist&body=Hello%20MetaAutomate%2C%0D%0A%0D%0APlease%20add%20me%20to%20the%20waitlist%20and%20email%20me%20when%20MetaAutomate%20launches.%0D%0A%0D%0AThank%20you.","mailto:metaautomating@gmail.com?subject=MetaAutomate%20business%20enquiry"])
     assert not p.scripts and not p.forms
     assert "<h1>Under development</h1>" in text
     assert "script-src 'none'" in text and "connect-src 'none'" in text
